@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #000000;
+  --color-accent-blue: #0097FF;
+  --color-accent-pink: #E21AFF;
+  --color-accent-red: #FF3B3B;
+  
+  --font-display: 'Audiowide', sans-serif;
+  --font-sans: 'Roboto', sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-main: #000000;
+    --bg-panel: #111111;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --accent-blue: #0097FF;
+    --accent-pink: #E21AFF;
+    --border-color: #1e1e1e;
+    --radius-md: 10px;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.5;
+    margin: 0;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Audiowide', sans-serif;
+    letter-spacing: 0.04em;
+    color: var(--accent-blue);
+    margin: 0 0 0.5em 0;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin: 0 0 1em 0;
+  }
+
+  input, select, textarea {
+    background: #000;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    font-family: 'Audiowide', sans-serif;
+    color: var(--accent-blue);
+    text-align: left;
+    padding: 8px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  td {
+    padding: 8px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+  }
+
+  .btn {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--accent-blue);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-family: 'Audiowide', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    display: inline-block;
+  }
+
+  .btn:hover {
+    background: var(--accent-blue);
+    color: #000;
+    box-shadow: 0 0 12px rgba(0, 151, 255, 0.4);
+  }
+
+  .btn-pink {
+    border-color: var(--accent-pink);
+  }
+
+  .btn-pink:hover {
+    background: var(--accent-pink);
+    box-shadow: 0 0 12px rgba(226, 26, 255, 0.4);
+  }
+}

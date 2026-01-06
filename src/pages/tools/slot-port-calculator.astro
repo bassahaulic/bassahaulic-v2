@@ -1,0 +1,25 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SlotPortCalculator from '../../components/calculators/SlotPortCalculator';
+---
+
+<Layout title="Slot Port Box Calculator">
+    <div className="max-w-4xl mx-auto">
+        <div className="mb-8">
+            <h1 className="text-4xl font-bold mb-2">Slot Port Calculator</h1>
+            <p className="text-gray-400">
+                Design high-performance ported enclosures. Enter your available space and target tuning to get a complete cut sheet.
+            </p>
+        </div>
+
+        <SlotPortCalculator client:load />
+
+        <div className="mt-12 prose prose-invert max-w-none">
+            <h3>How to use this tool</h3>
+            <p>
+                Enter your maximum external dimensions. The calculator assumes a standard L-port configuration sharing a common wall.
+                Always account for subwoofer displacement to ensure your Net Volume (Vb) is accurate.
+            </p>
+        </div>
+    </div>
+</Layout>

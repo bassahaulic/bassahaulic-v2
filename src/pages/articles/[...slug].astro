@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('articles');
+	return posts.map((post) => ({
+		params: { slug: post.slug },
+		props: post,
+	}));
+}
+
+const post = Astro.props;
+const { Content, headings } = await post.render();
+---
+
+<Layout title={post.data.title}>
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 max-w-7xl mx-auto">
+        
+        {/* Main Article Content */}
+        <article class="lg:col-span-3 prose prose-invert prose-neon max-w-none">
+            <header class="mb-8 border-b border-gray-800 pb-8">
+                <h1 class="text-4xl font-bold text-white mb-4">{post.data.title}</h1>
+                <div class="flex items-center text-gray-400 text-sm space-x-4">
+                    <span>{post.data.pubDate.toLocaleDateString()}</span>
+                    <span>•</span>
+                    <span class="text-neon-blue">{post.data.author}</span>
+                </div>
+            </header>
+            
+            <Content />
+        </article>
+
+        {/* Sticky Sidebar */}
+        <aside class="hidden lg:block">
+            <div class="sticky top-24">
+                <h3 class="uppercase text-xs font-bold text-gray-500 mb-4 tracking-widest">Table of Contents</h3>
+                <nav class="space-y-2 border-l border-gray-800 pl-4">
+                    {headings.map((heading) => (
+                        <a 
+                            href={`#${heading.slug}`} 
+                            class={`block text-sm hover:text-neon-blue transition-colors ${heading.depth === 2 ? 'text-gray-300' : 'text-gray-500 pl-4'}`}
+                        >
+                            {heading.text}
+                        </a>
+                    ))}
+                </nav>
+            </div>
+        </aside>
+
+    </div>
+</Layout>

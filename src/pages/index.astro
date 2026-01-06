@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const tools = [
+    { title: "Box Designer", desc: "Slot Port & Sealed Enclosures", href: "/tools/slot-port-calculator", color: "blue" },
+    { title: "Ohm's Law", desc: "Voltage, Current, Resistance", href: "#", color: "pink" },
+    { title: "Wiring Wizard", desc: "Series/Parallel Configuration", href: "#", color: "blue" },
+    { title: "Tone Generator", desc: "Sine Sweeps & Test Tones", href: "#", color: "pink" },
+    { title: "Box Rise", desc: "Impedance Curve Calculator", href: "#", color: "blue" },
+    { title: "Wire Sizing", desc: "Power Cable Calculator", href: "#", color: "pink" },
+];
+---
+
+<Layout title="Bassahaulic Productions">
+	<section class="min-h-[80vh] flex flex-col items-center justify-center py-12">
+        
+		<div class="text-center mb-16">
+			<h1 class="text-5xl md:text-7xl mb-4 uppercase tracking-wider">
+                Bassahaulic
+            </h1>
+			<p class="text-xl text-gray-400">
+                Audio Engineering & Design Tools
+            </p>
+		</div>
+
+        <div class="container mx-auto max-w-5xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {tools.map((tool) => (
+                    <a href={tool.href} class={`
+                        btn flex flex-col items-center justify-center min-h-[160px] p-8
+                        ${tool.color === 'pink' ? 'btn-pink' : ''}
+                    `}>
+                        <span class="text-2xl mb-2 block w-full">{tool.title}</span>
+                        <span class="text-xs font-sans normal-case tracking-normal opacity-70 group-hover:opacity-100">
+                            {tool.desc}
+                        </span>
+                    </a>
+                ))}
+            </div>
+        </div>
+	</section>
+</Layout>

@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Bassahaulic Productions - Car Audio Engineering Tools" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+		<title>{title} | Bassahaulic</title>
+	</head>
+	<body class="flex flex-col min-h-screen bg-matte-black text-gray-100">
+        <!-- Header -->
+		<header class="border-b border-gray-800 bg-gunmetal/50 backdrop-blur-md sticky top-0 z-50">
+            <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+                <a href="/" class="text-2xl font-bold tracking-tighter text-neon-blue uppercase italic">
+                    Bassahaulic
+                </a>
+                
+                <nav class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide">
+                    <a href="/tools" class="hover:text-neon-blue transition-colors">Tools</a>
+                    <a href="/articles" class="hover:text-neon-blue transition-colors">Articles</a>
+                    <a href="#" class="hover:text-neon-blue transition-colors">Databass</a>
+                    <a href="#" class="hover:text-neon-blue transition-colors">Shop</a>
+                </nav>
+
+                <button class="md:hidden text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+		<main class="flex-grow container mx-auto px-4 py-8">
+			<slot />
+		</main>
+
+        <!-- Footer -->
+        <footer class="bg-gunmetal border-t border-gray-800 py-12">
+            <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-neon-blue font-bold mb-4 uppercase">Site Map</h3>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="/" class="hover:text-white">Home</a></li>
+                        <li><a href="/tools" class="hover:text-white">Calculators</a></li>
+                        <li><a href="/articles" class="hover:text-white">Knowledge Base</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-neon-blue font-bold mb-4 uppercase">Trusted Brands</h3>
+                    <div class="grid grid-cols-3 gap-2 opacity-50">
+                        <div class="bg-gray-700 h-8 rounded"></div>
+                        <div class="bg-gray-700 h-8 rounded"></div>
+                        <div class="bg-gray-700 h-8 rounded"></div>
+                        <div class="bg-gray-700 h-8 rounded"></div>
+                        <div class="bg-gray-700 h-8 rounded"></div>
+                        <div class="bg-gray-700 h-8 rounded"></div>
+                    </div>
+                </div>
+                <div class="md:col-span-2 text-right">
+                    <p class="text-xs text-gray-500">&copy; {new Date().getFullYear()} Bassahaulic Productions. <br/>Engineered for the low end.</p>
+                </div>
+            </div>
+        </footer>
+	</body>
+</html>
